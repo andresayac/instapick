@@ -11,10 +11,17 @@
     "start": "node server.js",
     "dev": "nodemon server.js"
   },
-  "keywords": ["instagram", "giveaway", "sorteo", "picker", "scraper"],
+  "keywords": [
+    "instagram",
+    "giveaway",
+    "sorteo",
+    "picker",
+    "scraper"
+  ],
   "license": "MIT",
   "dependencies": {
     "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
     "express": "^4.22.1"
   },
   "devDependencies": {

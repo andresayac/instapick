@@ -101,7 +101,14 @@ instagram-giveaway-picker/
 
 ## 🔧 Configuration
 
-All config lives in `server.js`. Key constants:
+The application uses standard environment variables. You can configure it by creating a `.env` file in the root directory (see `.env.example`):
+
+```env
+PORT=4000
+```
+If not specified, the server will default to `3000`.
+
+Other internal configurations live in `server.js`. Key constants:
 
 ```js
 doc_id: '26248690958161038'      // PolarisPostCommentsPaginationQuery
