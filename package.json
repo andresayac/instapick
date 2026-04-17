@@ -1,0 +1,23 @@
+{
+  "name": "instapick",
+  "version": "1.0.0",
+  "description": "Pick a random winner from any public Instagram post. No login required. Bilingual (ES/EN).",
+  "main": "server.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/andresayac/instapick.git"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": ["instagram", "giveaway", "sorteo", "picker", "scraper"],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^4.22.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

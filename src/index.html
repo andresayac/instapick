@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>instapick — Instagram Giveaway Picker</title>
+    <meta name="description" content="instapick: Pick a random winner from any public Instagram post. Free, open-source, no login required.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <button id="lang-toggle" class="lang-toggle" onclick="switchLang()">🌐 EN</button>
+
+            <h1 class="gradient-text">
+                <i class="fa-brands fa-instagram"></i>
+                <span data-i18n="title">Sorteo de Instagram</span>
+            </h1>
+            <p data-i18n="subtitle">Solo para <strong>posts públicos</strong> con comentarios &mdash; pega el enlace y obtendrás todos los participantes al instante.</p>
+
+            <div class="url-input-container">
+                <input
+                    type="text"
+                    id="post-url"
+                    data-i18n-placeholder="inputPlaceholder"
+                    placeholder="https://www.instagram.com/p/ABC123"
+                >
+                <button id="load-btn" class="btn-primary">
+                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                    <span data-i18n="loadBtn">Cargar</span>
+                </button>
+            </div>
+
+            <div id="error-banner" class="error-banner" style="display:none;">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span id="error-message">Error</span>
+            </div>
+        </header>
+
+        <div class="app-grid" id="app-grid" style="display:none;">
+            <!-- Post Column (Left) -->
+            <section class="post-preview glass-panel">
+                <div class="post-header">
+                    <img id="author-avatar" src="" alt="Avatar" class="avatar">
+                    <div class="post-user-info">
+                        <strong id="author-name">---</strong>
+                        <span id="post-date" data-i18n="postPlaceholder">Carga un post para comenzar</span>
+                    </div>
+                    <a id="post-ig-link" href="#" target="_blank" rel="noopener" class="ig-badge">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </div>
+
+                <div class="post-image-container" id="post-image-container">
+                    <div id="post-image-placeholder" class="image-placeholder">
+                        <i class="fa-brands fa-instagram" style="font-size:3rem; color: var(--text-secondary)"></i>
+                        <p data-i18n="postPlaceholder">Carga un post</p>
+                    </div>
+                    <img id="post-image" src="" alt="Post" referrerpolicy="no-referrer" style="display:none">
+                </div>
+
+                <div class="post-stats">
+                    <div class="stat" title="Likes">
+                        <i class="fa-solid fa-heart"></i>
+                        <span id="likes-count">--</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fa-solid fa-comment"></i>
+                        <span id="comments-count">--</span>
+                        <span class="stat-label" data-i18n="totalLabel">(Totales)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Giveaway Column (Right) -->
+            <section class="giveaway-section glass-panel">
+                <div class="participants-header">
+                    <h2>
+                        <span data-i18n="commentsTitle">Comentarios Extraídos</span>
+                        <span id="participants-count" class="badge">0</span>
+                    </h2>
+                </div>
+
+                <div class="comments-list" id="comments-list"></div>
+
+                <button id="draw-button" class="btn-primary">
+                    <span class="btn-text" data-i18n="drawBtn">Sortear Ganador</span>
+                    <i class="fa-solid fa-dice"></i>
+                </button>
+            </section>
+        </div>
+
+        <!-- Winner Modal -->
+        <div id="winner-modal" class="modal">
+            <div class="modal-content glass-panel">
+                <div class="confetti-container" id="confetti"></div>
+                <h2 id="winner-title" data-i18n="winnerTitle">🎉 ¡Tenemos un ganador! 🎉</h2>
+                <div class="winner-display">
+                    <div class="winner-avatar">
+                        <i class="fa-solid fa-crown crown"></i>
+                        <img id="winner-avatar-img" src="" alt="Winner Avatar" referrerpolicy="no-referrer">
+                    </div>
+                    <h3 id="winner-username">@username</h3>
+                    <p class="winner-comment" id="winner-comment-text">"Comentario ganador"</p>
+                </div>
+                <button id="close-modal" class="btn-secondary" data-i18n="closeModal">Cerrar</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
