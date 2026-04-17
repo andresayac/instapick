@@ -10,6 +10,33 @@ app.use(express.json());
 // Serve static frontend files from src/
 app.use(express.static(path.join(__dirname, 'src')));
 
+// ── Centralized Instagram request headers ─────────────────────────────────────
+// When IG_SESSION_ID is set in .env, all GraphQL requests will be authenticated,
+// which avoids 401 blocks and lifts the ~300 comment pagination limit.
+function igHeaders() {
+    const sessionId = process.env.IG_SESSION_ID || '';
+    const csrfToken = process.env.IG_CSRF_TOKEN || 'missing';
+    const dsUserId  = process.env.IG_DS_USER_ID || '0';
+
+    const headers = {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'X-IG-App-ID': '936619743392459',
+        'X-ASBD-ID': '198387',
+        'X-CSRFToken': csrfToken,
+        'Origin': 'https://www.instagram.com',
+        'Referer': 'https://www.instagram.com/',
+        'Sec-Fetch-Site': 'same-origin',
+    };
+
+    if (sessionId) {
+        headers['Cookie'] = `sessionid=${sessionId}; csrftoken=${csrfToken}; ds_user_id=${dsUserId}`;
+        console.log('[Auth] Using authenticated session (IG_SESSION_ID is set)');
+    }
+
+    return headers;
+}
+
 // --- Instagram Utilities ---
 function shortcodeToMediaId(sc) {
     const a = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
@@ -200,15 +227,7 @@ app.post('/api/extract', async (req, res) => {
 
                 const response = await fetch('https://www.instagram.com/graphql/query', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-                        'X-IG-App-ID': '936619743392459',
-                        'X-ASBD-ID': '198387',
-                        'X-CSRFToken': 'missing',
-                        'Origin': 'https://www.instagram.com',
-                        'Sec-Fetch-Site': 'same-origin'
-                    },
+                    headers: igHeaders(),
                     body: bodyParams.toString()
                 });
 
@@ -302,15 +321,7 @@ app.post('/api/extract', async (req, res) => {
 
                 const response = await fetch('https://www.instagram.com/graphql/query', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-                        'X-IG-App-ID': '936619743392459',
-                        'X-ASBD-ID': '198387',
-                        'X-CSRFToken': 'missing',
-                        'Origin': 'https://www.instagram.com',
-                        'Sec-Fetch-Site': 'same-origin'
-                    },
+                    headers: igHeaders(),
                     body: bodyParams.toString()
                 });
 
@@ -433,11 +444,7 @@ app.post('/api/extract', async (req, res) => {
             const igUser = userMatch?.[1];
             if (igUser && !['p', 'reel', 'tv', 'stories', 'www'].includes(igUser)) {
                 const picRes = await fetch(`https://www.instagram.com/api/v1/users/web_profile_info/?username=${igUser}`, {
-                    headers: {
-                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-                        'X-IG-App-ID': '936619743392459',
-                        'X-ASBD-ID': '198387'
-                    }
+                    headers: igHeaders()
                 });
                 if (picRes.ok) {
                     const picData = await picRes.json();
